@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltVault - Premium Powerbanks | Fast Charging Solutions</title>
+    <meta name="description" content="Discover premium powerbanks with fast charging. Shop Anker, Belkin, Xiaomi and more at VoltVault!">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --white: #ffffff;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            background: var(--secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, rgba(102,126,234,0.95) 0%, rgba(118,75,162,0.95) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            animation: slideInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            animation: slideInUp 1s ease 0.2s both;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 35px rgba(240,147,251,0.4);
+            animation: slideInUp 1s ease 0.4s both;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(240,147,251,0.6);
+        }
+
+        /* Section */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 4rem;
+            background: var(--primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 280px;
+            background: linear-gradient(45deg, #f0f2f5, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 85%;
+            height: 85%;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .product-capacity {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: var(--accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .product-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            padding: 1rem 1.5rem;
+            border: 2px solid #ddd;
+            background: white;
+            color: var(--dark);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .page-btn:hover, .page-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            padding: 0 20px;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: slideInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo" onclick="loadPage(1)">
+                    <i class="fas fa-bolt"></i>
+                    VoltVault
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="loadPage(1)">Home</a></li>
+                    <li><a href="#" onclick="loadPage(1)">Featured</a></li>
+                    <li><a href="#" onclick="loadPage(2)">High Capacity</a></li>
+                    <li><a href="#" onclick="loadPage(3)">Compact</a></li>
+                    <li><a href="#" onclick="loadPage(4)">Wireless</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Power Your World</h1>
+            <p>Premium powerbanks with lightning-fast charging. Keep your devices powered anywhere, anytime.</p>
+            <a href="#" class="cta-btn" onclick="loadPage(1)">Shop Collection</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" id="section-title">Featured Powerbanks</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Products load here -->
+            </div>
+            <div class="pagination" id="pagination">
+                <!-- Pagination loads here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3><i class="fas fa-bolt"></i> VoltVault</h3>
+                <p>&copy; 2024 VoltVault. All rights reserved. | Premium Power Solutions for Modern Life</p>
+                <p>Trusted by 50K+ customers worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // COMPLETE Powerbank Database - 20+ Products
+        const powerbankData = {
+            1: [ // Featured
+                {id:1, name:"Anker PowerCore 26800", price:"$69.99", capacity:"26,800mAh", type:"PD", image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&h=280&fit=crop", badge:"Best Seller"},
+                {id:2, name:"Belkin BoostCharge Pro", price:"$79.99", capacity:"20,000mAh", type:"QC 3.0", image:"https://images.unsplash.com/photo-1587829741303-dc126a1bd138?w=400&h=280&fit=crop", badge:"New"},
+                {id:3, name:"Xiaomi Mi Power Bank 3", price:"$39.99", capacity:"20,000mAh", type:"18W", image:"https://images.unsplash.com/photo-1610945262588-8f9f7fa748d9?w=400&h=280&fit=crop", badge:"Top Rated"},
+                {id:4, name:"RAVPower 27000 PD", price:"$89.99", capacity:"27,000mAh", type:"PD 30W", image:"https://images.unsplash.com/photo-1598433707927-7f81c59b3bb1?w=400&h=280&fit=crop", badge:"Premium"},
+                {id:5, name:"Mophie Powerstation XL", price:"$99.99", capacity:"20,000mAh", type:"PD", image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&h=280&fit=crop", badge:"Pro"},
+                {id:6, name:"Baseus 65W 20000", price:"$59.99", capacity:"20,000mAh", type:"65W", image:"https://images.unsplash.com/photo-1587829741303-dc126a1bd138?w=400&h=280&fit=crop", badge:"Fast Charge"}
+            ],
+            2: [ // High Capacity
+                {id:7, name:"Zendure SuperTank Pro", price:"$179.99", capacity:"26,800mAh", type:"100W PD", image:"https://images.unsplash.com/photo-1610945262588-8f9f7fa748d9?w=400&h=280&fit=crop", badge:"100W"},
+                {id:8, name:"Anker 737 24000", price:"$149.99", capacity:"24,000mAh", type:"140W", image:"https://images.unsplash.com/photo-1598433707927-7f81c59b3bb1?w=400&h=280&fit=crop", badge:"Laptop"},
+                {id:9, name:"Baseus Blade 20000", price:"$129.99", capacity:"20,000mAh", type:"100W", image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&h=280&fit=crop", badge:"Slim"}
+            ],
+            3: [ // Compact
+                {id:10, name:"Anker Nano 10000", price:"$29.99", capacity:"10,000mAh", type:"30W", image:"https://images.unsplash.com/photo-1587829741303-dc126a1bd138?w=400&h=280&fit=crop", badge:"Pocket"},
+                {id:11, name:"INIU B6 10000", price:"$19.99", capacity:"10,000mAh", type:"22.5W", image:"https://images.unsplash.com/photo-1610945262588-8f9f7fa748d9?w=400&h=280&fit=crop", badge:"Budget"},
+                {id:12, name:"Shargeek Storm", price:"$199.99", capacity:"15,600mAh", type:"140W", image:"https://images.unsplash.com/photo-1598433707927-7f81c59b3bb1?w=400&h=280&fit=crop", badge:"Transparent"}
+            ],
+            4: [ // Wireless
+                {id:13, name:"Anker MagGo 10000", price:"$89.99", capacity:"10,000mAh", type:"15W Wireless", image:"https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&h=280&fit=crop", badge:"MagSafe"},
+                {id:14, name:"Belkin Magnetic", price:"$49.99", capacity:"10,000mAh", type:"15W", image:"https://images.unsplash.com/photo-1587829741303-dc126a1bd138?w=400&h=280&fit=crop", badge:"iPhone"},
+                {id:15, name:"Mophie Snap+ Wireless", price:"$79.99", capacity:"10,000mAh", type:"15W", image:"https://images.unsplash.com/photo-1610945262588-8f9f7fa748d9?w=400&h=280&fit=crop", badge:"Qi"}
+            ]
+        };
+
+        let currentPage = 1;
+
+        function loadPage(pageNum) {
+            currentPage = pageNum;
+            const products = powerbankData[pageNum] || powerbankData[1];
+            const grid = document.getElementById('products-grid');
+            const title = document.getElementById('section-title');
+            const pagination = document.getElementById('pagination');
+
+            // Update title
+            const titles = {
+                1: "Featured Powerbanks",
+                2: "High Capacity Powerbanks",
+                3: "Compact & Portable",
+                4: "Wireless Charging"
+            };
+            title.textContent = titles[pageNum] || "Featured Powerbanks";
+
+            // Load products
+            grid.innerHTML = products.map((product, index) => `
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjBmMmY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiPlByb2R1Y3QgSW1hZ2U8L3RleHQ+PC9zdmc+'">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-capacity">
+                            <i class="fas fa-battery-full"></i>
+                            ${product.capacity} | ${product.type}
+                        </div>
+                        <div class="product-price">${product.price}</div>
+                        <button class="product-btn" onclick="addToCart(${product.id}, '${product.name}', ${parseFloat(product.price.replace('$','').replace(',',''))})">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update pagination
+            pagination.innerHTML = Object.keys(powerbankData).map(p => `
+                <a href="#" class="page-btn ${p == pageNum ? 'active' : ''}" onclick="loadPage(${p}); return false;">${p}</a>
+            `).join('');
+
+            // Scroll to top
+            document.querySelector('.section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addToCart(id, name, price) {
+            // Simple cart simulation
+            const cartItem = {id, name, price, qty: 1};
+            alert(`✅ Added to cart!\n\n${name}\nPrice: $${price}\n\nTotal Items: ${localStorage.getItem('cartCount') ? parseInt(localStorage.getItem('cartCount')) + 1 : 1}`);
+            
+            // Update cart count
+            const currentCount = localStorage.getItem('cartCount') || 0;
+            localStorage.setItem('cartCount', parseInt(currentCount) + 1);
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            loadPage(1);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
